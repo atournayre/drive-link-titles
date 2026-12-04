@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Drive Link Titles"
+    "message": "Link Titles"
   },
   "extDescription": {
     "message": "Remplace les liens bruts par une icône et le titre de la page : Google Docs, Sheets, Slides, Forms, Drive et les sites choisis."
   },
   "optionsTitle": {
-    "message": "Drive Link Titles – Réglages"
+    "message": "Link Titles – Réglages"
   },
   "tagline": {
     "message": "Affiche le titre des pages à la place des URLs brutes."
@@ -183,7 +183,7 @@
     "message": "Les liens désactivés depuis le clic droit gardent leur URL brute. Retire-en un pour réafficher son titre (sur les pages ouvertes ensuite)."
   },
   "emptyIgnored": {
-    "message": "Aucun lien désactivé. Clic droit sur un lien réécrit › Drive Link Titles › Désactiver pour ce lien."
+    "message": "Aucun lien désactivé. Clic droit sur un lien réécrit › Link Titles › Désactiver pour ce lien."
   },
   "openSettings": {
     "message": "Tous les réglages"

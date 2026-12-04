@@ -1,8 +1,8 @@
-# Privacy Policy — Drive Link Titles
+# Privacy Policy — Link Titles
 
 Last updated: 2026-12-04
 
-Drive Link Titles replaces bare links in web pages (links whose text is the URL itself) with an icon and
+Link Titles replaces bare links in web pages (links whose text is the URL itself) with an icon and
 the title of the linked page. Google Docs / Sheets / Slides / Forms / Drive links are handled out of the box;
 any other site only after you enable it in the options.
 

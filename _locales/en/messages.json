@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Drive Link Titles"
+    "message": "Link Titles"
   },
   "extDescription": {
     "message": "Replaces bare links with an icon and the page title: Google Docs, Sheets, Slides, Forms, Drive, and any site you enable."
   },
   "optionsTitle": {
-    "message": "Drive Link Titles – Settings"
+    "message": "Link Titles – Settings"
   },
   "tagline": {
     "message": "Show page titles instead of raw URLs."
@@ -183,7 +183,7 @@
     "message": "Links turned off from the right-click menu keep their raw URL. Remove one to show its title again (on pages opened afterwards)."
   },
   "emptyIgnored": {
-    "message": "No link turned off. Right-click a rewritten link › Drive Link Titles › Turn off for this link."
+    "message": "No link turned off. Right-click a rewritten link › Link Titles › Turn off for this link."
   },
   "openSettings": {
     "message": "All settings"

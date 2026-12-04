@@ -4,7 +4,7 @@ Copier-coller dans le Developer Dashboard. Ne fait pas partie du zip.
 
 ## Store listing
 
-**Nom** : Drive Link Titles
+**Nom** : Link Titles
 
 **Catégorie** : Productivité (à vérifier dans la liste du dashboard)
 
@@ -13,9 +13,9 @@ Copier-coller dans le Developer Dashboard. Ne fait pas partie du zip.
 **Description détaillée** (à coller telle quelle) :
 
 ```text
-Replaces Google Docs, Sheets, Slides, Forms and Drive links with an icon and the document name, on any website.
+Replaces bare links with an icon and the page title: Google Docs, Sheets, Slides, Forms and Drive out of the box, and any site you turn on.
 
-Ever received a link like docs.google.com/spreadsheets/d/1aBcD3fGh1JkLmN… and had to open it just to know what it is? Drive Link Titles shows the document name instead, like the smart chips in Google Chat.
+Ever received a link like docs.google.com/spreadsheets/d/1aBcD3fGh1JkLmN… or github.com/acme/api/issues/1287 and had to open it just to know what it is? Link Titles shows the page title instead, like the smart chips in Google Chat. (Formerly "Drive Link Titles".)
 
 Features
 • Works on any website: GitHub, Discord, Notion, wikis, webmail…
@@ -25,6 +25,9 @@ Features
 • Opt-in for any other site (GitHub, GitLab, Jira…): enable a domain in the options and its bare links show the page title too
 • Discovered domains are listed in the options, disabled by default; enable or disable each domain or subdomain
 • Exclusion list in the options to disable the extension on specific sites
+• Toolbar popup: turn the extension on or off for the current site, and the sites linked from this page
+• Right-click menu on a link: show URL / title, copy title, copy as Markdown, turn off for this link or site
+• English and French
 • Inaccessible document (signed out, no permission): the link stays as is
 
 Privacy
@@ -40,8 +43,8 @@ Limitation: uses your default Google account.
 ## Privacy tab
 
 **Single purpose** :
-Display the name and type of Google Docs, Sheets, Slides, Forms and Drive documents in place of their raw URLs in
-web pages, so users can tell documents apart without opening them.
+Display the title of linked pages (Google Docs/Drive documents and the sites the user turns on) in place of their
+raw URLs in web pages, so users can tell links apart without opening them.
 
 **Justification `storage`** :
 ```text

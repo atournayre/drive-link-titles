@@ -1,4 +1,4 @@
-# Drive Link Titles
+# Link Titles
 
 Extension Chrome (Manifest V3, JS vanilla) : sur tous les sites, remplace les liens auto (texte = URL)
 par une icône + le titre de la page.
@@ -48,7 +48,7 @@ Permission `activeTab` : lire l'URL de l'onglet au clic sur l'icône, sans accè
 
 ## Menu contextuel
 
-Clic droit sur un lien d'un domaine activé → « Drive Link Titles » :
+Clic droit sur un lien d'un domaine activé → « Link Titles » :
 
 - **Afficher l'URL / le titre** : bascule ce lien entre l'URL brute et le titre (jusqu'au rechargement de
   la page).
