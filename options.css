@@ -1,0 +1,65 @@
+/* --- Mise en page : barre latérale fixe + contenu ------------------------- */
+
+.app { display: grid; grid-template-columns: 17rem minmax(0, 1fr); min-height: 100%; }
+
+.sidebar {
+  position: sticky; top: 0; height: 100vh;
+  display: flex; flex-direction: column; gap: 1.5rem;
+  padding: 1.5rem 1rem; background: var(--side); border-right: 1px solid var(--border);
+}
+.brand { display: flex; align-items: center; gap: 0.7rem; padding: 0 0.5rem; }
+.brand h1 { margin: 0; font-size: 1.05rem; font-weight: 650; }
+.tagline { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.35; }
+
+.nav { display: flex; flex-direction: column; gap: 0.15rem; }
+.nav button {
+  display: flex; align-items: center; gap: 0.7rem; width: 100%;
+  border: 0; border-radius: 8px; background: none; color: var(--text);
+  padding: 0.55rem 0.7rem; text-align: left; cursor: pointer; font-weight: 500;
+}
+.nav button:hover { background: var(--hover); }
+.nav button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.nav .label { flex: 1; }
+.side-actions { margin-top: auto; display: flex; flex-direction: column; align-items: flex-start; gap: 0.25rem; padding: 0 0.5rem; }
+.link-btn { border: 0; background: none; padding: 0.25rem 0; color: var(--muted); cursor: pointer; font-size: 13px; }
+.link-btn:hover { color: var(--text); text-decoration: underline; }
+
+.content { padding: 2rem clamp(1rem, 4vw, 3rem) 4rem; }
+.panel { max-width: 56rem; }
+.panel-head h2 { margin: 0 0 0.25rem; font-size: 1.4rem; font-weight: 650; }
+.panel-head p { margin: 0 0 1.25rem; color: var(--muted); max-width: 44rem; }
+
+.callout {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 0.65rem 1rem; margin-bottom: 1.25rem;
+}
+.callout summary { cursor: pointer; font-weight: 550; }
+.callout p { margin: 0.5rem 0 0; color: var(--muted); }
+
+/* --- Barre d'outils : ajout + filtre ------------------------------------- */
+
+.toolbar { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.75rem; }
+.add { display: flex; gap: 0.5rem; flex: 2 1 22rem; }
+.filter { flex: 1 1 12rem; }
+input[name="host"], .filter {
+  min-width: 0; font: inherit; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.5rem 0.7rem;
+}
+input[name="host"] { flex: 1; font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 13px; }
+.hint { margin: 0.75rem 0 0; color: var(--muted); font-size: 12px; }
+
+/* --- Écran étroit : la barre latérale passe en haut, navigation sur 3 colonnes (sans scroll) --- */
+
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .sidebar { position: static; height: auto; gap: 1rem; padding: 1rem; border-right: 0; border-bottom: 1px solid var(--border); }
+  .nav { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; }
+  .nav button { flex-direction: column; gap: 0.2rem; padding: 0.5rem 0.25rem; text-align: center; font-size: 12px; line-height: 1.25; }
+  .nav .label { flex: none; }
+  .side-actions { flex-direction: row; flex-wrap: wrap; gap: 0 1rem; margin-top: 0; }
+  .content { padding: 1.25rem 1rem 3rem; }
+  .row { flex-wrap: wrap; }
+  .main { flex-basis: calc(100% - 2.9rem); }
+  .row > .switch:first-of-type { margin-left: 2.9rem; }
+}

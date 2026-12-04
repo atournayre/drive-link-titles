@@ -6,10 +6,21 @@ const {
   decodeEntities,
   extractTitle,
   describeSuffix,
-  isBareGoogleUrlText,
-  parseExcludedHosts,
-  isHostExcluded,
-  DEFAULT_EXCLUDED_HOSTS,
+  isBareUrlText,
+  isSiteFormatted,
+  describeLink,
+  isPublicHostname,
+  normalizeHostPattern,
+  findRule,
+  isPageEnabled,
+  targetRule,
+  originFor,
+  settingsFrom,
+  upsertRule,
+  recordSeen,
+  menuPatterns,
+  markdownLink,
+  addIgnored,
 } = require('../lib.js');
 
 const ID = '1fEWCfF9GtPp-NS5CCpDnw0Odmg5j_Jas1IV4Orndo2U';
@@ -101,36 +112,195 @@ test('describeSuffix', () => {
   assert.equal(describeSuffix({ gid: '', range: '' }), '');
 });
 
-test('isBareGoogleUrlText : seulement les liens auto', () => {
-  assert.equal(isBareGoogleUrlText(`  https://docs.google.com/document/d/${ID}/edit `), true);
-  assert.equal(isBareGoogleUrlText('The report'), false);
-  assert.equal(isBareGoogleUrlText('https://github.com/foo'), false);
+test('isBareUrlText : seulement les liens auto, même hôte', () => {
+  const href = `https://docs.google.com/document/d/${ID}/edit`;
+  assert.equal(isBareUrlText(`  ${href} `, href), true);
+  assert.equal(isBareUrlText('https://github.com/foo/…', 'https://github.com/foo/bar/issues/1'), true);
+  assert.equal(isBareUrlText('The report', href), false);
+  assert.equal(isBareUrlText('https://github.com/foo', href), false); // texte trompeur
+  assert.equal(isBareUrlText('voir https://github.com/foo', 'https://github.com/foo'), false);
 });
 
-test('parseExcludedHosts : normalise les lignes', () => {
-  const text = `
-    # commentaire
-    Example.com
-    https://www.foo.org/chemin?x=1
-    *.bar.net
-    localhost:3000   # port ignoré
-
-  `;
-  assert.deepEqual(parseExcludedHosts(text), ['example.com', 'www.foo.org', 'bar.net', 'localhost']);
-  assert.deepEqual(parseExcludedHosts(''), []);
+test('describeLink : Google garde le parsing dédié', () => {
+  const d = describeLink(`https://docs.google.com/spreadsheets/d/${ID}/edit#gid=3`);
+  assert.equal(d.kind, 'sheets');
+  assert.equal(d.host, 'docs.google.com');
+  assert.equal(describeLink('https://docs.google.com/'), null);
 });
 
-test('isHostExcluded : domaine et sous-domaines, pas les faux amis', () => {
-  const list = ['example.com'];
-  assert.equal(isHostExcluded('example.com', list), true);
-  assert.equal(isHostExcluded('sub.example.com', list), true);
-  assert.equal(isHostExcluded('EXAMPLE.com', list), true);
-  assert.equal(isHostExcluded('notexample.com', list), false);
-  assert.equal(isHostExcluded('example.com.evil.net', list), false);
-  assert.equal(isHostExcluded('github.com', []), false);
+test('describeLink : lien web générique, sans hash', () => {
+  const d = describeLink('https://github.com/foo/bar/issues/12?x=1#comment');
+  assert.equal(d.kind, 'web');
+  assert.equal(d.host, 'github.com');
+  assert.equal(d.fetchUrl, 'https://github.com/foo/bar/issues/12?x=1');
+  assert.equal(d.key, 'url:https://github.com/foo/bar/issues/12?x=1');
+  assert.equal(describeLink('https://github.com/foo/bar/commit/' + 'a'.repeat(40)).kind, 'web');
 });
 
-test('DEFAULT_EXCLUDED_HOSTS : les domaines Google sont exclus par défaut', () => {
-  assert.equal(isHostExcluded('docs.google.com', DEFAULT_EXCLUDED_HOSTS), true);
-  assert.equal(isHostExcluded('github.com', DEFAULT_EXCLUDED_HOSTS), false);
+test('describeLink : refuse http, port, identifiants, réseau local', () => {
+  assert.equal(describeLink('http://github.com/foo'), null);
+  assert.equal(describeLink('https://github.com:8443/foo'), null);
+  assert.equal(describeLink('https://user:pw@github.com/foo'), null);
+  assert.equal(describeLink('https://localhost/foo'), null);
+  assert.equal(describeLink('https://192.168.1.1/admin'), null);
+  assert.equal(describeLink('https://[::1]/'), null);
+  assert.equal(describeLink('https://nas.local/'), null);
+  assert.equal(describeLink('https://intranet/'), null);
+  assert.equal(describeLink('pas une url'), null);
+});
+
+test('describeLink : refuse les URLs qui ressemblent à une action', () => {
+  for (const url of [
+    'https://example.com/logout',
+    'https://example.com/account/sign-out',
+    'https://example.com/unsubscribe?id=1',
+    'https://example.com/items/42/delete',
+    'https://example.com/email/confirm/abc',
+    'https://example.com/password/reset/xyz',
+    'https://example.com/invite/abc',
+    'https://example.com/p?token=abc',
+    'https://example.com/cb?code=abc&state=xyz',
+    'https://example.com/a?action=Delete',
+    'https://example.com/%64elete',
+  ]) {
+    assert.equal(describeLink(url), null, url);
+  }
+  // pas de faux positifs sur des mots qui contiennent un mot à risque
+  assert.notEqual(describeLink('https://example.com/authors/jane'), null);
+  assert.notEqual(describeLink('https://example.com/blog/removal-of-x'), null);
+});
+
+test('isPublicHostname', () => {
+  assert.equal(isPublicHostname('github.com'), true);
+  assert.equal(isPublicHostname('10.0.0.1'), false);
+  assert.equal(isPublicHostname('app.localhost'), false);
+  assert.equal(isPublicHostname('srv.internal'), false);
+});
+
+test('extractTitle : générique, garde le titre tel quel', () => {
+  assert.equal(
+    extractTitle('<title>Fix crash · Issue #12 · foo/bar · GitHub</title>', 'web'),
+    'Fix crash · Issue #12 · foo/bar · GitHub'
+  );
+  assert.equal(extractTitle('<title>Docs - Google Docs</title>', 'web'), 'Docs - Google Docs');
+  assert.equal(extractTitle('<title>Just a moment...</title>', 'web'), null);
+  assert.equal(extractTitle('<title>Sign in to GitHub · GitHub</title>', 'web'), null);
+  assert.equal(extractTitle('<title> </title>', 'web'), null);
+  assert.equal(extractTitle(`<title>${'x'.repeat(1000)}</title>`, 'web').length, 300);
+});
+
+test('normalizeHostPattern', () => {
+  assert.equal(normalizeHostPattern('Example.com'), 'example.com');
+  assert.equal(normalizeHostPattern('https://www.foo.org/chemin?x=1'), 'www.foo.org');
+  assert.equal(normalizeHostPattern('*.bar.net'), '*.bar.net');
+  assert.equal(normalizeHostPattern('localhost:3000  # port ignoré'), 'localhost');
+  assert.equal(normalizeHostPattern('café.fr'), 'xn--caf-dma.fr');
+  assert.equal(normalizeHostPattern(''), null);
+  assert.equal(normalizeHostPattern('# commentaire'), null);
+  assert.equal(normalizeHostPattern('a b'), null);
+});
+
+test('findRule : exact avant joker, joker le plus long', () => {
+  const rules = [
+    { host: '*.example.com', enabled: true },
+    { host: '*.api.example.com', enabled: false },
+    { host: 'v2.api.example.com', enabled: true },
+  ];
+  assert.equal(findRule('example.com', rules).host, '*.example.com');
+  assert.equal(findRule('www.example.com', rules).host, '*.example.com');
+  assert.equal(findRule('x.api.example.com', rules).host, '*.api.example.com');
+  assert.equal(findRule('v2.api.example.com', rules).host, 'v2.api.example.com');
+  assert.equal(findRule('notexample.com', rules), null);
+  assert.equal(findRule('example.com.evil.net', rules), null);
+});
+
+test('pages : opt-out ; cibles : opt-in', () => {
+  const { pageRules, targetRules } = settingsFrom({});
+  assert.equal(isPageEnabled('github.com', pageRules), true);
+  assert.equal(isPageEnabled('docs.google.com', pageRules), false);
+  assert.equal(targetRule('github.com', targetRules), null);
+  assert.equal(targetRule('docs.google.com', targetRules).cookies, true);
+  assert.equal(targetRule('x.github.com', [{ host: 'github.com', enabled: true }]), null);
+  assert.equal(targetRule('x.github.com', [{ host: '*.github.com', enabled: true }]).host, '*.github.com');
+});
+
+test('settingsFrom : migre l\'ancien excludedHosts', () => {
+  const { pageRules, targetRules } = settingsFrom({ excludedHosts: ['slack.com', 'docs.google.com'] });
+  assert.deepEqual(pageRules, [
+    { host: '*.slack.com', enabled: false },
+    { host: '*.docs.google.com', enabled: false },
+  ]);
+  assert.equal(isPageEnabled('app.slack.com', pageRules), false);
+  assert.equal(targetRule('drive.google.com', targetRules).enabled, true);
+});
+
+test('settingsFrom : nettoie les règles stockées', () => {
+  const { targetRules } = settingsFrom({
+    targetRules: [{ host: 'GitHub.com', enabled: true }, { host: 'github.com', enabled: false }, { host: 42 }, null],
+  });
+  assert.deepEqual(targetRules, [{ host: 'github.com', enabled: true, cookies: false }]);
+});
+
+test('upsertRule', () => {
+  const rules = upsertRule([{ host: 'a.com', enabled: false }], { host: 'a.com', enabled: true });
+  assert.deepEqual(rules, [{ host: 'a.com', enabled: true }]);
+  assert.equal(upsertRule(rules, { host: 'b.com', enabled: false }).length, 2);
+});
+
+test('originFor', () => {
+  assert.equal(originFor('github.com'), 'https://github.com/*');
+  assert.equal(originFor('*.example.com'), 'https://*.example.com/*');
+});
+
+test('recordSeen : compte et plafonne', () => {
+  let d = recordSeen(undefined, 'chat.example.com', ['github.com', 'gitlab.com'], 1);
+  d = recordSeen(d, 'chat.example.com', ['github.com'], 2);
+  assert.deepEqual(d.pages['chat.example.com'], { count: 2, last: 2 });
+  assert.deepEqual(d.targets['github.com'], { count: 2, last: 2 });
+  assert.equal(d.targets['gitlab.com'].count, 1);
+  assert.deepEqual(recordSeen(d, '', [], 3).pages, d.pages);
+  let big = {};
+  for (let i = 0; i < 600; i++) big = recordSeen(big, '', ['h' + i + '.com'], i);
+  assert.equal(Object.keys(big.targets).length, 500);
+  assert.equal(big.targets['h0.com'], undefined);
+  assert.notEqual(big.targets['h599.com'], undefined);
+});
+
+test('isSiteFormatted : laisse les liens déjà mis en forme par le site', () => {
+  // GitHub : référence d'issue/PR rendue avec icône et titre
+  assert.equal(isSiteFormatted({ className: 'issue-link js-issue-link', attributeNames: ['href', 'data-hovercard-type'] }), true);
+  assert.equal(isSiteFormatted({ className: '', attributeNames: ['href', 'data-hovercard-url'] }), true);
+  assert.equal(isSiteFormatted({ className: 'user-mention', attributeNames: ['href'] }), true);
+  assert.equal(isSiteFormatted({ className: 'smart-link', attributeNames: [] }), true);
+  assert.equal(isSiteFormatted({ className: 'Link--primary', attributeNames: ['href'], hasMedia: true }), true);
+  // lien auto ordinaire
+  assert.equal(isSiteFormatted({ className: '', attributeNames: ['href', 'rel', 'target'] }), false);
+  assert.equal(isSiteFormatted({ className: 'anchor-1X4H4q', attributeNames: ['href', 'title'] }), false);
+  assert.equal(isSiteFormatted({ className: 'cardinal', attributeNames: [] }), false);
+});
+
+test('menuPatterns : seulement les domaines cibles activés', () => {
+  assert.deepEqual(
+    menuPatterns([
+      { host: 'github.com', enabled: true },
+      { host: '*.atlassian.net', enabled: true },
+      { host: 'gitlab.com', enabled: false },
+    ]),
+    ['https://github.com/*', 'https://*.atlassian.net/*']
+  );
+  assert.deepEqual(menuPatterns([]), []);
+});
+
+test('markdownLink : échappe titre et URL', () => {
+  assert.equal(markdownLink('Fix #12', 'https://github.com/a/b/issues/12'), '[Fix #12](https://github.com/a/b/issues/12)');
+  assert.equal(markdownLink('a [b] \\ c', 'https://x.com/a (1)'), '[a \\[b\\] \\\\ c](https://x.com/a%20%281%29)');
+});
+
+test('addIgnored : ajoute et plafonne', () => {
+  let ignored = addIgnored(undefined, 'url:https://a.com/', 'https://a.com/#x', 1);
+  assert.deepEqual(ignored['url:https://a.com/'], { url: 'https://a.com/#x', ts: 1 });
+  for (let i = 0; i < 1100; i++) ignored = addIgnored(ignored, 'k' + i, 'https://a.com/' + i, i + 2);
+  assert.equal(Object.keys(ignored).length, 1000);
+  assert.equal(ignored['url:https://a.com/'], undefined);
+  assert.notEqual(ignored.k1099, undefined);
 });

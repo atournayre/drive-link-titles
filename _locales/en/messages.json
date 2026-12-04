@@ -1,0 +1,225 @@
+{
+  "extName": {
+    "message": "Link Titles"
+  },
+  "extDescription": {
+    "message": "Replaces bare links with an icon and the page title: Google Docs, Sheets, Slides, Forms, Drive, and any site you enable."
+  },
+  "optionsTitle": {
+    "message": "Link Titles – Settings"
+  },
+  "tagline": {
+    "message": "Show page titles instead of raw URLs."
+  },
+  "tabTargets": {
+    "message": "Linked sites"
+  },
+  "tabPages": {
+    "message": "Where it runs"
+  },
+  "targetsIntro": {
+    "message": "Titles are fetched only for the sites you turn on. Sites found in links are added here, turned off."
+  },
+  "whyTitle": {
+    "message": "Why are new sites off?"
+  },
+  "whyBody": {
+    "message": "To read a title, the extension loads the link (a GET request). A badly built site can act on such a request: sign you out, unsubscribe you, use up a one-time link… Links that look like actions (logout, delete, token, confirm…) and local network addresses are never loaded."
+  },
+  "cookiesHelp": {
+    "message": "Cookies: send your session to this site, to get titles of private pages. Off: the request is anonymous."
+  },
+  "pagesIntro": {
+    "message": "The extension runs on every site. Sites where links were found are added here: turn one off to leave its pages alone. Applies to pages opened afterwards."
+  },
+  "syntaxHelp": {
+    "message": "example.com = this host only · *.example.com = this host and all its subdomains. The most specific rule wins."
+  },
+  "filterPlaceholder": {
+    "message": "Filter"
+  },
+  "addTargetPlaceholder": {
+    "message": "github.com or *.example.com"
+  },
+  "addTargetButton": {
+    "message": "Add and turn on"
+  },
+  "addPagePlaceholder": {
+    "message": "slack.com or *.example.com"
+  },
+  "addPageButton": {
+    "message": "Add, turned off"
+  },
+  "labelOn": {
+    "message": "On"
+  },
+  "labelCookies": {
+    "message": "Cookies"
+  },
+  "seenCount": {
+    "message": "Seen: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "via": {
+    "message": "via $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "permissionMissing": {
+    "message": "Permission missing: turn off and on again."
+  },
+  "localNetwork": {
+    "message": "Local network: never contacted."
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "removeLabel": {
+    "message": "Remove $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "enableLabel": {
+    "message": "Turn on $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "cookiesLabel": {
+    "message": "Send cookies to $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptyTargets": {
+    "message": "No site yet. Open a page with a bare link (like https://github.com/…), or add one above."
+  },
+  "emptyPages": {
+    "message": "No site yet."
+  },
+  "noMatch": {
+    "message": "No match."
+  },
+  "forgetDiscovered": {
+    "message": "Forget discovered sites"
+  },
+  "resetDefaults": {
+    "message": "Restore defaults"
+  },
+  "confirmReset": {
+    "message": "Restore default settings? Sites you turned on will be turned off."
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "error": {
+    "message": "Error: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "permissionDenied": {
+    "message": "Permission denied"
+  },
+  "invalidHost": {
+    "message": "Invalid domain"
+  },
+  "localRefused": {
+    "message": "Local network: not allowed"
+  },
+  "addedEnabled": {
+    "message": "Added and turned on"
+  },
+  "addedDenied": {
+    "message": "Added, turned off (permission denied)"
+  },
+  "addedDisabled": {
+    "message": "Added, turned off"
+  },
+  "forgotten": {
+    "message": "Discovered sites forgotten"
+  },
+  "defaultsRestored": {
+    "message": "Defaults restored"
+  },
+  "badgeDefault": {
+    "message": "default"
+  },
+  "menu_showUrl": {
+    "message": "Show URL / title"
+  },
+  "menu_copyTitle": {
+    "message": "Copy title"
+  },
+  "menu_copyMarkdown": {
+    "message": "Copy as Markdown"
+  },
+  "menu_disableLink": {
+    "message": "Turn off for this link"
+  },
+  "menu_disableDomain": {
+    "message": "Turn off for this site"
+  },
+  "tabIgnored": {
+    "message": "Turned-off links"
+  },
+  "ignoredIntro": {
+    "message": "Links turned off from the right-click menu keep their raw URL. Remove one to show its title again (on pages opened afterwards)."
+  },
+  "emptyIgnored": {
+    "message": "No link turned off. Right-click a rewritten link › Link Titles › Turn off for this link."
+  },
+  "openSettings": {
+    "message": "All settings"
+  },
+  "popupUnavailable": {
+    "message": "Not available on this page."
+  },
+  "popupDisabledHere": {
+    "message": "Turned off on this site: links are left alone."
+  },
+  "popupReload": {
+    "message": "Reload the page to apply"
+  },
+  "popupLinksTitle": {
+    "message": "Linked sites on this page"
+  },
+  "popupLinkCount": {
+    "message": "Links: $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNoLinks": {
+    "message": "No bare link on this page."
+  },
+  "popupScanning": {
+    "message": "Looking for links…"
+  },
+  "restoreLabel": {
+    "message": "Show the title again for $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  }
+}
