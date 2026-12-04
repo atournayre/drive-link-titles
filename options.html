@@ -1,33 +1,100 @@
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Drive Link Titles – Options</title>
-  <style>
-    :root { color-scheme: light dark; }
-    body { font: 14px/1.5 system-ui, sans-serif; max-width: 40rem; margin: 2rem auto; padding: 0 1rem; }
-    h1 { font-size: 1.3rem; }
-    textarea { width: 100%; box-sizing: border-box; font: 13px/1.5 ui-monospace, monospace; padding: 0.5rem; }
-    .actions { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.75rem; }
-    #status { opacity: 0.7; }
-    code { font-size: 0.9em; }
-  </style>
+  <title>Drive Link Titles</title>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="options.css">
 </head>
 <body>
-  <h1>Drive Link Titles</h1>
-  <p>
-    L'extension tourne sur tous les sites. Liste ici ceux à ignorer, un domaine par ligne.
-    <code>example.com</code> exclut aussi ses sous-domaines. Les lignes qui commencent par <code>#</code> sont des commentaires.
-    Les changements s'appliquent aux pages ouvertes après l'enregistrement.
-  </p>
-  <textarea id="excluded" rows="12" spellcheck="false" aria-label="Sites exclus"></textarea>
-  <div class="actions">
-    <button id="save" type="button">Enregistrer</button>
-    <button id="reset" type="button">Valeurs par défaut</button>
-    <span id="status" role="status"></span>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" width="36" height="36">
+        <div>
+          <h1 data-i18n="extName">Drive Link Titles</h1>
+          <p class="tagline" data-i18n="tagline"></p>
+        </div>
+      </div>
+
+      <nav class="nav" role="tablist" aria-orientation="vertical">
+        <button type="button" role="tab" id="tab-targets" aria-controls="panel-targets" aria-selected="true">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8.5 11.5a3.5 3.5 0 0 0 5 0l2.5-2.5a3.5 3.5 0 0 0-5-5l-1 1M11.5 8.5a3.5 3.5 0 0 0-5 0L4 11a3.5 3.5 0 0 0 5 5l1-1"/></svg>
+          <span class="label" data-i18n="tabTargets"></span>
+          <span class="count" id="count-targets"></span>
+        </button>
+        <button type="button" role="tab" id="tab-pages" aria-controls="panel-pages" aria-selected="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="3.5" width="15" height="13" rx="2"/><path d="M2.5 7.5h15M5.5 5.5h.01M7.5 5.5h.01"/></svg>
+          <span class="label" data-i18n="tabPages"></span>
+          <span class="count" id="count-pages"></span>
+        </button>
+        <button type="button" role="tab" id="tab-ignored" aria-controls="panel-ignored" aria-selected="false">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M5 15 15 5"/></svg>
+          <span class="label" data-i18n="tabIgnored"></span>
+          <span class="count" id="count-ignored"></span>
+        </button>
+      </nav>
+
+      <div class="side-actions">
+        <button id="clear-discovered" type="button" class="link-btn" data-i18n="forgetDiscovered"></button>
+        <button id="reset" type="button" class="link-btn" data-i18n="resetDefaults"></button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <section class="panel" id="panel-targets" role="tabpanel" aria-labelledby="tab-targets">
+        <header class="panel-head">
+          <h2 data-i18n="tabTargets"></h2>
+          <p data-i18n="targetsIntro"></p>
+        </header>
+        <details class="callout">
+          <summary data-i18n="whyTitle"></summary>
+          <p data-i18n="whyBody"></p>
+          <p data-i18n="cookiesHelp"></p>
+        </details>
+        <div class="toolbar">
+          <form class="add" id="add-target">
+            <input name="host" data-i18n-placeholder="addTargetPlaceholder" data-i18n-label="addTargetPlaceholder" spellcheck="false" autocomplete="off">
+            <button type="submit" class="primary" data-i18n="addTargetButton"></button>
+          </form>
+          <input type="search" class="filter" data-list="targets" data-i18n-placeholder="filterPlaceholder" data-i18n-label="filterPlaceholder">
+        </div>
+        <ul class="list" id="targets"></ul>
+        <p class="hint" data-i18n="syntaxHelp"></p>
+      </section>
+
+      <section class="panel" id="panel-pages" role="tabpanel" aria-labelledby="tab-pages" hidden>
+        <header class="panel-head">
+          <h2 data-i18n="tabPages"></h2>
+          <p data-i18n="pagesIntro"></p>
+        </header>
+        <div class="toolbar">
+          <form class="add" id="add-page">
+            <input name="host" data-i18n-placeholder="addPagePlaceholder" data-i18n-label="addPagePlaceholder" spellcheck="false" autocomplete="off">
+            <button type="submit" class="primary" data-i18n="addPageButton"></button>
+          </form>
+          <input type="search" class="filter" data-list="pages" data-i18n-placeholder="filterPlaceholder" data-i18n-label="filterPlaceholder">
+        </div>
+        <ul class="list" id="pages"></ul>
+        <p class="hint" data-i18n="syntaxHelp"></p>
+      </section>
+
+      <section class="panel" id="panel-ignored" role="tabpanel" aria-labelledby="tab-ignored" hidden>
+        <header class="panel-head">
+          <h2 data-i18n="tabIgnored"></h2>
+          <p data-i18n="ignoredIntro"></p>
+        </header>
+        <div class="toolbar">
+          <input type="search" class="filter" data-list="ignored" data-i18n-placeholder="filterPlaceholder" data-i18n-label="filterPlaceholder">
+        </div>
+        <ul class="list" id="ignored"></ul>
+      </section>
+    </main>
   </div>
+  <div id="toast" role="status" aria-live="polite"></div>
   <script src="lib.js"></script>
+  <script src="ui.js"></script>
   <script src="options.js"></script>
 </body>
 </html>

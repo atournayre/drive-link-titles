@@ -1,0 +1,225 @@
+{
+  "extName": {
+    "message": "Drive Link Titles"
+  },
+  "extDescription": {
+    "message": "Remplace les liens bruts par une icône et le titre de la page : Google Docs, Sheets, Slides, Forms, Drive et les sites choisis."
+  },
+  "optionsTitle": {
+    "message": "Drive Link Titles – Réglages"
+  },
+  "tagline": {
+    "message": "Affiche le titre des pages à la place des URLs brutes."
+  },
+  "tabTargets": {
+    "message": "Sites des liens"
+  },
+  "tabPages": {
+    "message": "Où l'extension s'active"
+  },
+  "targetsIntro": {
+    "message": "Les titres ne sont récupérés que pour les sites activés. Les sites trouvés dans les liens s'ajoutent ici, désactivés."
+  },
+  "whyTitle": {
+    "message": "Pourquoi les nouveaux sites sont désactivés ?"
+  },
+  "whyBody": {
+    "message": "Pour lire un titre, l'extension charge le lien (requête GET). Un site mal conçu peut agir sur cette requête : te déconnecter, te désabonner, consommer un lien à usage unique… Les liens qui ressemblent à une action (logout, delete, token, confirm…) et les adresses du réseau local ne sont jamais chargés."
+  },
+  "cookiesHelp": {
+    "message": "Cookies : envoyer ta session à ce site, pour les titres des pages privées. Désactivé : la requête est anonyme."
+  },
+  "pagesIntro": {
+    "message": "L'extension s'active sur tous les sites. Ceux où des liens ont été repérés s'ajoutent ici : désactive-les pour ne pas toucher à leurs pages. S'applique aux pages ouvertes ensuite."
+  },
+  "syntaxHelp": {
+    "message": "example.com = cet hôte seulement · *.example.com = l'hôte et tous ses sous-domaines. La règle la plus précise l'emporte."
+  },
+  "filterPlaceholder": {
+    "message": "Filtrer"
+  },
+  "addTargetPlaceholder": {
+    "message": "github.com ou *.example.com"
+  },
+  "addTargetButton": {
+    "message": "Ajouter et activer"
+  },
+  "addPagePlaceholder": {
+    "message": "slack.com ou *.example.com"
+  },
+  "addPageButton": {
+    "message": "Ajouter, désactivé"
+  },
+  "labelOn": {
+    "message": "Actif"
+  },
+  "labelCookies": {
+    "message": "Cookies"
+  },
+  "seenCount": {
+    "message": "Vu : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "via": {
+    "message": "via $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "permissionMissing": {
+    "message": "Autorisation manquante : désactive puis réactive."
+  },
+  "localNetwork": {
+    "message": "Réseau local : jamais contacté."
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "removeLabel": {
+    "message": "Retirer $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "enableLabel": {
+    "message": "Activer $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "cookiesLabel": {
+    "message": "Envoyer les cookies à $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "emptyTargets": {
+    "message": "Aucun site pour l'instant. Ouvre une page avec un lien brut (comme https://github.com/…), ou ajoute-le ci-dessus."
+  },
+  "emptyPages": {
+    "message": "Aucun site pour l'instant."
+  },
+  "noMatch": {
+    "message": "Aucun résultat."
+  },
+  "forgetDiscovered": {
+    "message": "Oublier les sites découverts"
+  },
+  "resetDefaults": {
+    "message": "Valeurs par défaut"
+  },
+  "confirmReset": {
+    "message": "Rétablir les réglages par défaut ? Les sites activés seront désactivés."
+  },
+  "saved": {
+    "message": "Enregistré"
+  },
+  "error": {
+    "message": "Erreur : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "permissionDenied": {
+    "message": "Autorisation refusée"
+  },
+  "invalidHost": {
+    "message": "Domaine invalide"
+  },
+  "localRefused": {
+    "message": "Réseau local : refusé"
+  },
+  "addedEnabled": {
+    "message": "Ajouté et activé"
+  },
+  "addedDenied": {
+    "message": "Ajouté, désactivé (autorisation refusée)"
+  },
+  "addedDisabled": {
+    "message": "Ajouté, désactivé"
+  },
+  "forgotten": {
+    "message": "Sites découverts oubliés"
+  },
+  "defaultsRestored": {
+    "message": "Valeurs par défaut rétablies"
+  },
+  "badgeDefault": {
+    "message": "par défaut"
+  },
+  "menu_showUrl": {
+    "message": "Afficher l'URL / le titre"
+  },
+  "menu_copyTitle": {
+    "message": "Copier le titre"
+  },
+  "menu_copyMarkdown": {
+    "message": "Copier en Markdown"
+  },
+  "menu_disableLink": {
+    "message": "Désactiver pour ce lien"
+  },
+  "menu_disableDomain": {
+    "message": "Désactiver pour ce domaine"
+  },
+  "tabIgnored": {
+    "message": "Liens désactivés"
+  },
+  "ignoredIntro": {
+    "message": "Les liens désactivés depuis le clic droit gardent leur URL brute. Retire-en un pour réafficher son titre (sur les pages ouvertes ensuite)."
+  },
+  "emptyIgnored": {
+    "message": "Aucun lien désactivé. Clic droit sur un lien réécrit › Drive Link Titles › Désactiver pour ce lien."
+  },
+  "openSettings": {
+    "message": "Tous les réglages"
+  },
+  "popupUnavailable": {
+    "message": "Non disponible sur cette page."
+  },
+  "popupDisabledHere": {
+    "message": "Désactivée sur ce site : les liens ne sont pas touchés."
+  },
+  "popupReload": {
+    "message": "Recharger la page pour appliquer"
+  },
+  "popupLinksTitle": {
+    "message": "Sites des liens de cette page"
+  },
+  "popupLinkCount": {
+    "message": "Liens : $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  },
+  "popupNoLinks": {
+    "message": "Aucun lien brut sur cette page."
+  },
+  "popupScanning": {
+    "message": "Recherche des liens…"
+  },
+  "restoreLabel": {
+    "message": "Réafficher le titre pour $ARG1$",
+    "placeholders": {
+      "arg1": {
+        "content": "$1"
+      }
+    }
+  }
+}

@@ -1,25 +1,40 @@
 {
   "manifest_version": 3,
-  "name": "Drive Link Titles",
-  "version": "0.3.1",
-  "description": "Replaces Google Docs, Sheets, Slides, Forms and Drive links with an icon and the document name, on any website.",
+  "name": "__MSG_extName__",
+  "version": "0.4.0",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",
     "128": "icons/icon128.png"
   },
-  "permissions": ["storage"],
+  "permissions": [
+    "storage",
+    "contextMenus",
+    "offscreen",
+    "activeTab"
+  ],
   "host_permissions": [
     "https://docs.google.com/*",
     "https://drive.google.com/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*"
   ],
   "background": {
     "service_worker": "background.js"
   },
   "content_scripts": [
     {
-      "matches": ["https://*/*", "http://*/*"],
-      "js": ["lib.js", "content.js"],
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": [
+        "lib.js",
+        "content.js"
+      ],
       "all_frames": true,
       "run_at": "document_idle"
     }
@@ -27,5 +42,13 @@
   "options_ui": {
     "page": "options.html",
     "open_in_tab": true
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "__MSG_extName__",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png"
+    }
   }
 }

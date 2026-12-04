@@ -6,5 +6,5 @@ version=$(node -p "require('./manifest.json').version")
 out="dist/drive-link-titles-${version}.zip"
 mkdir -p dist
 rm -f "$out"
-zip -X -r "$out" manifest.json background.js content.js lib.js options.html options.js icons
+zip -X -r "$out" manifest.json _locales background.js content.js lib.js options.html options.css options.js popup.html popup.css popup.js ui.js theme.css offscreen.html offscreen.js icons
 unzip -l "$out"
