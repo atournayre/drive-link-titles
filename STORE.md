@@ -42,6 +42,8 @@ Limitation: uses your default Google account.
 
 ## Privacy tab
 
+Limite du dashboard : 1000 caractères par champ de justification (longueurs vérifiées ci-dessous).
+
 **Single purpose** :
 Display the title of linked pages (Google Docs/Drive documents and the sites the user turns on) in place of their
 raw URLs in web pages, so users can tell links apart without opening them.
@@ -53,16 +55,16 @@ Stores (1) a local cache of page titles for 6 hours, to avoid repeating requests
 
 **Justification host permissions** (champ « Autorisation d'accès à l'hôte ») :
 ```text
-Host permissions https://docs.google.com/* and https://drive.google.com/*: the background service worker fetches the page of a linked document to read its <title> (the document name), using the user's existing Google session. These are the only hosts contacted by default.
+Required: https://docs.google.com/* and https://drive.google.com/*. The service worker reads the <title> of linked Google documents with the user's Google session. Only hosts contacted by default.
 
-Optional host permission https://*/*: never granted at install. When the user enables a specific domain in the options page, the extension requests permission for that domain only (chrome.permissions.request), to read the <title> of bare links pointing to it.
+Optional: https://*/*, never granted at install. When the user turns on a domain, the extension requests that domain only (chrome.permissions.request) to read the <title> of bare links to it.
 
-Content script on http(s)://*/*: a Google Docs/Drive link can appear on any site (issue trackers, chat apps, wikis, webmail), so the script must run on all sites. It only looks at links whose text is the URL itself, and replaces those pointing to enabled domains with an icon and the page title. Users can disable it on specific sites in the options page.
+Content script on http(s)://*/*: such links appear on any site (chat, issue trackers, wikis, webmail). It only handles links whose text is the URL itself and rewrites those to enabled domains. Users can turn it off per site.
 ```
 
 **Justification `contextMenus`** :
 ```text
-Adds a right-click menu on links of enabled domains: show the raw URL, copy the title, copy as Markdown, turn off for this link or for this site.
+Adds a right-click menu on links of enabled domains: show URL / title, copy the title, copy as Markdown, turn off for this link or for this site.
 ```
 
 **Justification `offscreen`** :
