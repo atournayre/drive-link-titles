@@ -7,8 +7,8 @@
   --text: #1f2328;
   --muted: #5f6672;
   --border: #e2e5ea;
-  --accent: #1a73e8;
-  --accent-soft: #e3edfd;
+  --accent: #0f766e;
+  --accent-soft: #ccfbf1;
   --accent-text: #ffffff;
   --warn: #b3261e;
   --hover: #f0f2f5;
@@ -23,9 +23,9 @@
     --text: #e6e8eb;
     --muted: #9aa1ab;
     --border: #30353b;
-    --accent: #8ab4f8;
-    --accent-soft: #233552;
-    --accent-text: #0b1a33;
+    --accent: #2dd4bf;
+    --accent-soft: #134e4a;
+    --accent-text: #042f2e;
     --warn: #f2b8b5;
     --hover: #272b30;
     --track: #4a5059;
